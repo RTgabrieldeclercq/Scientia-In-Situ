@@ -93,13 +93,24 @@ Switching tabs, the page slides in from the side of the tab you chose and the un
 |---|---|
 | ✎ | Capture: a quick note to today's day note (Ctrl+Shift+Space). |
 | 🔔 | Reminders. The badge counts what's due in the next 24 h, red if something is overdue. |
-| Sync dot | This browser and your phones and tablets, in step with the record on your computer (§21). Green = in sync. Blue with a number = sending. Grey = computer unreachable. ⚠ = a conflict to resolve. Click it for Try now and the decisions. |
+| Sync dot | This browser and your phones and tablets, in step with the record on your computer (§21). Green = in step (nothing waits either way). Teal, with a ring filling and a bar under the header = syncing, and how far. Orange = no answer (offline, or your computer out of reach): it goes on trying and catches up on its own. Red = an error, said in one sentence. ⚠ = a conflict to resolve. Click it for Try now and the decisions. |
 | ◎ | Focus session (§11). |
 | ☀/☾ | Light/dark theme. |
 | ⟳ | Reload. |
 | Red pill | A recording in progress; click it to go there. |
 
 ---
+
+### The sync dot
+A small dot in the header, left of Search, says how this browser (or a phone or tablet paired with your computer) stands with the record on your computer (§21):
+
+- **Green:** in step. The last answer said nothing more is waiting, and nothing of yours is waiting to go. On the computer itself: saved in the notebook folder.
+- **Teal, with a ring filling round the dot and a bar along the foot of the header:** syncing, and how far it has come. It shows when a device catches up after a time away ("Receiving changes — 1,240 of 2,518"), when many changes go out ("Sending 900 changes") and when a new device loads the whole notebook (by its megabytes). A save of a moment leaves the dot green.
+- **Orange:** no answer. You are offline, or your computer can't be reached right now (asleep, or the app closed). Nothing is lost: what you write waits here, and it catches up on its own.
+- **Red:** an error, in one plain sentence ("your computer answered receiving with an error (500)"). It keeps trying, and turns green again once it works. Red also when your computer has not answered for five minutes while there is a connection.
+- **⚠:** two devices changed the same thing. Click it to decide.
+
+Click it for the details and **Try now**. Settings → Features → Sync dot → *A progress bar while it syncs* turns the bar off; the ring still fills.
 
 ### The Atlas
 - **What it shows:** the notebook as nests in three dimensions. The notebook is a sphere; your projects are spheres packed inside it; each note is a sphere packed inside its project, holding its components (with their kinds' colours) and structures as dots. A **term, a paper or a person orbits the nest it belongs to most** — the note that holds most of its mentions, else the project, else the notebook — on a ring just outside it; the faint threads from a satellite to the dots inside say why it orbits there.
@@ -888,6 +899,26 @@ Your computer is the hub. Open **Settings → Notebook & devices → Devices** a
   - **Reminders**.
 - **Notes on the phone** open as a single column. ⋯ → **Use the full layout** switches to the canvas; tablets get it by default.
 - **Remove** a device in Settings → Notebook & devices → Devices to stop it at once.
+
+### The notebook on this device (offline)
+On any device — an iPad, an iPhone, an Android phone or tablet, a Mac, a Windows PC, a Chromebook — paired with your computer, the notebook can live on the device: it opens and works without a connection, and what you write goes to your computer as soon as it can be reached.
+
+- **Keep it:** Settings → Notebook & devices → Devices → **Keep it on this device**. The card shows where this device stands:
+  - **Opens offline** — the page and its files are kept on the device;
+  - **Kept by the browser** — the browser has agreed not to clear the notebook's storage;
+  - **Installed**;
+  - **Your computer** — in step, or offline with the changes waiting;
+  - **Space used**.
+- **Install it too.** The card shows the steps for the device you are on:
+  - **iPad, iPhone:** Share → **Add to Home Screen** (in Safari, or from the menu in Chrome and Edge). Open it from the Home Screen and pair it there: the installed app keeps its own storage.
+  - **Android:** Chrome ⋮ → **Install app** (Samsung Internet ≡ → Add page to → Home screen; Firefox ⋮ → Install).
+  - **Mac:** Safari → File → **Add to Dock** (macOS Sonoma or later; pair it again in it), or Chrome or Edge → the install icon in the address bar.
+  - **Windows, Chromebook, Linux:** Chrome or Edge → the install icon in the address bar.
+  - **Firefox on a computer** cannot install a site as an app. Kept, the notebook still opens offline in Firefox.
+  - From then on it opens from its icon, works offline and keeps itself, with no button pressed.
+- **Changes made offline** wait on the device. They go when the app is open and the computer can be reached; an iPad does not sync in the background.
+- **Refresh its files** fetches anything not kept yet. **Stop keeping it** takes the page back out; your notes stay and sync as before.
+- **Settings → Features → The notebook on this device:** the switch for this device, and *Keep it when installed*.
 - **Done only on the computer:** importing, starting empty and switching notebooks.
 
 ---

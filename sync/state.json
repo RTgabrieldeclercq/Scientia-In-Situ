@@ -1,10 +1,10 @@
 {
  "lab": {
-  "commit": "2cd99bbef2238e0677a041781add18b159949436",
-  "subject": "V4.112: Scientia — fix: ink folded away in a region is out of the pen's reach — a stroke written where it lay makes new, visible ink (it joined the hidden ink and vanished); the eraser, lasso, fill, loop and dumbbell leave it alone",
-  "date": "2026-11-23"
+  "commit": "34b2e41712d2f4f19d612bb1840e746ba0e46866",
+  "subject": "V4.117: Scientia — the sync dot says how sync stands: green only when it knows it is in step, a ring and a progress bar while it syncs (how far), orange when it cannot reach the cloud and will catch up, red for any error; on the website, a paired device, a phone and the lab app on a computer",
+  "date": "2026-12-02"
  },
- "cut": "0bb2141a22c90b4df5cd0cd2567f91e90942c4ea",
+ "cut": "5d4f09d56953dbe067fb8d9914aa73ef6d34cce7",
  "names": [
   "DESKLAB",
   "LABSYNC",

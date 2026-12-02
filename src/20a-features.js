@@ -310,6 +310,21 @@ const PV = {
     } });
 
   /* V4.21 — Rotate: the whole app a quarter turn clockwise at a time (13zzz ROTATE; ⊕'s Rotate in lab-mode §11 and the cut) */
+  /* =============================== This device & sync =============================== */
+  // V4.113 — the notebook kept on a device paired with your computer — 13zob
+  D({ id: 'offline', group: 'device', label: 'The notebook on this device', isNew: true, presets: { simple: true, standard: true },
+    desc: 'Keep the notebook on this device — the same on an iPad, an iPhone, an Android phone or tablet, a Mac, a Windows PC or a Chromebook: it opens and works without a connection, and what you write waits here and goes to your computer when it can be reached. Install it too (Add to Home Screen, Install, Add to Dock — Settings shows this device’s steps) so the browser keeps it. Settings → Devices shows where this device stands. Off: no card and nothing kept; your notes and their sync stay as they are.',
+    tune: [T('keep', 'Keep it on this device', 'switch', { isNew: true, d: 'This device only. Keeps the page, its scripts and the sign-in for offline use, and asks the browser to keep the notebook’s storage',
+        get: () => OFFLINE.kept(), set: v => { v ? OFFLINE.keep() : OFFLINE.stop(); } }),
+      T('auto', 'Keep it when installed', 'switch', { isNew: true, def: true, d: 'Opened from its icon (installed), the notebook keeps itself on the device with no button pressed. Off: only when you switch Keep it on this device on' })],
+    preview: () => { const kept = OFFLINE.kept(), auto = tune('offline', 'auto') !== false;
+      const row = (ok, k, v) => h('div.pv-off-r' + (ok ? '.ok' : ''), h('span.k', k), h('span.v', h('i', ok ? '✓' : '–'), ' ', v));
+      return [h('div.pv-off', h('b', kept ? 'The notebook is kept on this device' : 'Keep the notebook on this device'),
+          row(kept, 'Opens offline', kept ? 'Yes' : 'Not yet'), row(kept, 'Kept by the browser', kept ? 'Yes — it will not clear it' : 'May be cleared'),
+          row(false, 'Installed', 'In the browser'), row(true, 'Your computer', kept ? 'Offline — 2 changes waiting here' : 'In step'),
+          h('span.pv-off-b', kept ? 'Refresh its files' : 'Keep it on this device')),
+        PV.cap((kept ? 'Kept here: it opens without a connection, and changes wait until there is one. ' : 'Not kept on this device yet. ') + (auto ? 'Installed, it keeps itself.' : 'Installed, it waits for the switch.'))]; } });
+
   D({ id: 'rotate', group: 'pen', label: 'Rotate the app', isNew: true, presets: { simple: true }, desc: 'Rotate in the ⊕ zoom pill (and /rotate) turns the whole app 90° clockwise; each tap turns it 90° more, and the fourth puts it upright again — for a tablet or a screen held the other way. Kept on this device. The pen, the canvas, menus and selections all follow the turn. Esc three times, /rotate reset or Upright here puts it back. Off: upright, and no Rotate.',
     changed: () => ROTATE.sync(),
     tune: [T('turn', 'On this device, the app is', 'seg', { isNew: true, def: '0', opts: [['0', 'Upright'], ['90', '90°'], ['180', '180°'], ['270', '270°']], d: 'Clockwise, as Rotate turns it',
@@ -941,8 +956,14 @@ const PV = {
         PV.cap(on('demos') ? 'Play starts it' + (sp === '1' ? '' : ' at ' + (sp === '0.75' ? '¾ speed' : sp + '×')) + '; a step plays from there. ' + (cap ? 'The step being shown is written under it. ' : '') + (loop ? 'It starts again at the end. ' : '') + plural(n, 'feature') + ' of ' + FEAT.list.length + ' ' + (n === 1 ? 'has' : 'have') + ' a recording so far.' : 'Off: a page keeps what the feature is for and its steps, without the recording.')]; } });
   D({ id: 'pfdots', group: 'tabs', label: 'Portfolio dots', desc: 'The count dots beside notes and projects in the Portfolio — open barriers, reminders, Needs investigation (breathing).',
     preview: () => [h('div.pv-pf', h('b', '30 kPa series'), h('span.pfdots', h('span.pfdot', { style: { '--c': 'var(--k-barrier, #c92a2a)' } }, '1'), h('span.pfdot.inv', { style: { '--c': 'var(--k-investigate)' } }, '2'), h('span.pfdot', { style: { '--c': 'var(--warn)' } }, '3')))] });
-  D({ id: 'syncdot', group: 'tabs', label: 'Sync dot', presets: { simple: true }, desc: 'The dot in the header: green in step, amber while it works, grey when offline, red with one plain sentence when it failed. Off: it shows only when something is wrong.',
-    preview: () => [h('div.pv-hd', h('b', 'Scientia'), h('span.sp'), h('span.pv-sync', { title: 'In step' }), h('span', '⌕ Search'))] });
+  // V4.117 (Gabe, 2 Dec 2026): green only when it knows it is in step, a progress bar while it syncs, orange when it cannot reach your computer and will catch up, red for any error
+  D({ id: 'syncdot', group: 'tabs', label: 'Sync dot', presets: { simple: true }, desc: 'The dot left of Search says how sync stands with your computer (on the computer itself: the notebook folder). Green: in step — it knows nothing waits either way. Teal, with a ring filling and a bar along the header: syncing, and how far (receiving changes, sending what waits here, loading the whole notebook). Orange: no answer — offline, or your computer out of reach (asleep, the app closed); it goes on trying and catches up on its own. Red: any error, in one plain sentence (also no answer for five minutes while there is a connection). ⚠: two devices changed the same thing. Click it for the details and Try now. Off: it shows only when something is wrong.',
+    tune: [T('bar', 'A progress bar while it syncs', 'switch', { isNew: true, def: true, d: 'Along the foot of the header (the top line on a phone): how far a sync has come, so a long one never looks frozen. Off: the ring round the dot still fills' })],
+    preview: () => { const bar = tune('syncdot', 'bar') !== false;
+      const row = (tone, text, frac) => h('div.pv-sd-r', h('div.pv-hd.pv-sd', h('b', 'Scientia'), h('span.sp'), h('button.ib.syncdot' + (tone === 'sync' ? '.known' : ''), { type: 'button', tabindex: -1, 'data-tone': tone, style: { '--sp': Math.round((frac || 0) * 360) + 'deg' } }, h('i')), h('span', '⌕ Search'),
+        tone === 'sync' && bar ? h('div.syncbar.on', h('span', { style: { width: Math.round(frac * 100) + '%' } })) : null), h('div.pv-sd-t', text));
+      return [row('green', 'In step with your computer'), row('sync', 'Receiving changes — 1,240 of 2,518 (49 %)', .49), row('orange', 'Can’t reach your computer — it goes on trying and catches up on its own'), row('red', 'Sync failed — your computer answered receiving with an error (500). Trying again'),
+        PV.cap(on('syncdot') ? (bar ? 'While it syncs, the bar along the header and the ring round the dot fill as it goes.' : 'No bar: the ring round the dot fills as it syncs.') : 'Off: green and syncing hide; orange, red and ⚠ still show.')]; } });
 }
 
 

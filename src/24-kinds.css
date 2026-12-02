@@ -547,6 +547,7 @@ body.quiet .pv-edge > span{animation:none}
 .pv-pf{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:12.5px} .pv-pf .pfdots{margin:0}
 .pv-hd{display:flex;align-items:center;gap:10px;font-size:12px;background:var(--paper);border-bottom:1px solid var(--rule);padding:6px 2px} .pv-hd .sp{flex:1}
 .pv-sync{width:9px;height:9px;border-radius:50%;background:var(--ok,#22693D)}
+.pv-sd-r{margin:0 0 6px} .pv-sd{position:relative} .pv-sd .syncdot{pointer-events:none} .pv-sd-t{font-size:11px;color:var(--ink-3);padding:2px 2px 0}   /* V4.117: the Sync dot preview, one row per tone */
 @media (max-width:1100px){ .st-split{grid-template-columns:minmax(0,1fr)} .st-pv{display:none}
   .fp-cols{grid-template-columns:minmax(0,1fr)} .fp-side{position:static;order:-1} .fp-pv .fpv{max-width:520px} }
 @media (max-width:760px){ .fp-head{grid-template-columns:auto minmax(0,1fr)} .fp-sw,.fp-head .ft-lock{grid-column:1/-1;justify-self:start} .fp-nav{display:none} .fd-play span{width:50px;height:50px;font-size:18px} }
@@ -577,7 +578,7 @@ body.f-off-equations .ctools > button[title^="New equation"]{display:none}
 body.f-off-calc .ctools > button[title^="Open a calculator"]{display:none}
 body.f-off-board .fg-wb,body.f-off-board .sf-wb{display:none}
 body.f-off-pfdots .pfdots{display:none}
-body.f-off-syncdot .syncdot:not([data-tone="red"]){display:none}
+body.f-off-syncdot :is(#hd,.pv-sd) .syncdot:not([data-tone="red"]):not([data-tone="orange"]):not([data-tone="conf"]){display:none} body.f-off-syncdot .syncbar{display:none}
 
 /* V3.996 — the previews of where pasted things land, gravity, a region pushing another aside, and Flag for synthesis (20a-features.js) */
 .pv-land{position:relative;height:118px;border:1px dashed var(--rule-2);border-radius:8px}
@@ -613,3 +614,11 @@ body.f-off-syncdot .syncdot:not([data-tone="red"]){display:none}
 .pv-xs-n .run-chip{margin-left:6px}
 /* V4.110: the hint by the caret while super- or subscripts stay on (13u) */
 .wscript{position:fixed;z-index:9000;pointer-events:none;padding:1px 7px;border:1px solid color-mix(in srgb,var(--teal) 55%,var(--rule-2));border-radius:999px;background:var(--surface);color:var(--ink-2);font:10.5px/16px var(--f-m);box-shadow:var(--shadow);white-space:nowrap}
+/* V4.113: the notebook on this device (13zob) — the card in Settings → Devices and its preview */
+.off-card{border:1px solid var(--rule-2);border-radius:10px;padding:10px 12px;margin:0 0 12px;background:var(--surface)} .off-card .h{display:block;margin-bottom:2px}
+.off-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:8px 0 2px;font-size:12.5px} .off-dl dt{color:var(--ink-3)} .off-dl dd{margin:0;color:var(--ink-2)} .off-dl dd.ok{color:var(--ink)}
+.off-m{display:inline-block;width:1em;text-align:center;font-weight:600;color:var(--ink-4)} .off-dl dd.ok .off-m{color:var(--teal)}
+.off-how{margin-top:10px;font-size:12.5px} .off-how .ins-steps{margin:4px 0 0}
+.pv-off{display:grid;gap:5px;border:1px solid var(--rule-2);border-radius:9px;padding:10px 12px;background:var(--surface);font-size:12px} .pv-off b{font-size:12.5px}
+.pv-off-r{display:flex;gap:10px} .pv-off-r .k{flex:0 0 120px;color:var(--ink-3)} .pv-off-r .v{color:var(--ink-2)} .pv-off-r i{font-style:normal;font-weight:600;color:var(--ink-4)} .pv-off-r.ok i{color:var(--teal)}
+.pv-off-b{justify-self:start;margin-top:4px;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:11.5px}

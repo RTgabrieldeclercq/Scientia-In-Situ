@@ -1,5 +1,6 @@
 // Sync dot (13zzj POLISH.mountDot) — the demonstration on its page in Settings. Record: node scientia/demokit/record.mjs syncdot
-// The dot says whether this device can reach its notebook (green), or not (red).
+// The dot says whether this device can reach its notebook: green, or orange when the connection goes (V4.117: teal with a ring and a bar
+// while it syncs, red for an error).
 const dot = '#hd .syncdot';
 export default {
   by: '',
@@ -17,10 +18,10 @@ export default {
       await R.click(dot);
       await R.sleep(3000);
     }],
-    ['The connection goes: the dot turns red', async (R, c) => {
+    ['The connection goes: the dot turns orange — nothing is lost, it catches up on its own', async (R, c) => {
       await R.key('Escape');
       await R.offline(true);
-      await R.until(`document.querySelector(${JSON.stringify(dot)}).dataset.tone === 'red'`, 6000);
+      await R.until(`document.querySelector(${JSON.stringify(dot)}).dataset.tone === 'orange'`, 6000);
       await R.sleep(2400);
     }],
     ['You can go on working meanwhile. Click the dot: it says what is wrong, in a word', async (R, c) => {
