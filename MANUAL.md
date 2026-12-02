@@ -93,13 +93,24 @@ Switching tabs, the page slides in from the side of the tab you chose and the un
 |---|---|
 | ✎ | Capture: a quick note to today's day note (Ctrl+Shift+Space). |
 | 🔔 | Reminders. The badge counts what's due in the next 24 h, red if something is overdue. |
-| Sync dot | This browser and your phones and tablets, in step with the record on your computer (§21). Green = in sync. Blue with a number = sending. Grey = computer unreachable. ⚠ = a conflict to resolve. Click it for Try now and the decisions. |
+| Sync dot | This browser and your phones and tablets, in step with the record on your computer (§21). Green = in step (nothing waits either way). Teal, with a ring filling and a bar under the header = syncing, and how far. Orange = no answer (offline, or your computer out of reach): it goes on trying and catches up on its own. Red = an error, said in one sentence. ⚠ = a conflict to resolve. Click it for Try now and the decisions. |
 | ◎ | Focus session (§11). |
 | ☀/☾ | Light/dark theme. |
 | ⟳ | Reload. |
 | Red pill | A recording in progress; click it to go there. |
 
 ---
+
+### The sync dot
+A small dot in the header, left of Search, says how this browser (or a phone or tablet paired with your computer) stands with the record on your computer (§21):
+
+- **Green:** in step. The last answer said nothing more is waiting, and nothing of yours is waiting to go. On the computer itself: saved in the notebook folder.
+- **Teal, with a ring filling round the dot and a bar along the foot of the header:** syncing, and how far it has come. It shows when a device catches up after a time away ("Receiving changes — 1,240 of 2,518"), when many changes go out ("Sending 900 changes") and when a new device loads the whole notebook (by its megabytes). A save of a moment leaves the dot green.
+- **Orange:** no answer. You are offline, or your computer can't be reached right now (asleep, or the app closed). Nothing is lost: what you write waits here, and it catches up on its own.
+- **Red:** an error, in one plain sentence ("your computer answered receiving with an error (500)"). It keeps trying, and turns green again once it works. Red also when your computer has not answered for five minutes while there is a connection.
+- **⚠:** two devices changed the same thing. Click it to decide.
+
+Click it for the details and **Try now**. Settings → Features → Sync dot → *A progress bar while it syncs* turns the bar off; the ring still fills.
 
 ### The Atlas
 - **What it shows:** the notebook as nests in three dimensions. The notebook is a sphere; your projects are spheres packed inside it; each note is a sphere packed inside its project, holding its components (with their kinds' colours) and structures as dots. A **term, a paper or a person orbits the nest it belongs to most** — the note that holds most of its mentions, else the project, else the notebook — on a ring just outside it; the faint threads from a satellite to the dots inside say why it orbits there.

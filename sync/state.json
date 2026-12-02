@@ -1,10 +1,10 @@
 {
  "lab": {
-  "commit": "8da8b2117125fbeea67dc138a99b96e62c940afd",
-  "subject": "V4.115: Scientia — the lab app on a computer keeps its own settings, apart from Scientia In Situ (the private app), which had sealed its notebook folder and left Open on my computer with nothing to sync; a sealed folder is now named, with one click to a fresh folder the lab cloud fills",
-  "date": "2026-11-24"
+  "commit": "34b2e41712d2f4f19d612bb1840e746ba0e46866",
+  "subject": "V4.117: Scientia — the sync dot says how sync stands: green only when it knows it is in step, a ring and a progress bar while it syncs (how far), orange when it cannot reach the cloud and will catch up, red for any error; on the website, a paired device, a phone and the lab app on a computer",
+  "date": "2026-12-02"
  },
- "cut": "ccbdd47ef5fad23d7b7c937a7dd9d4e076310c02",
+ "cut": "5d4f09d56953dbe067fb8d9914aa73ef6d34cce7",
  "names": [
   "DESKLAB",
   "LABSYNC",
