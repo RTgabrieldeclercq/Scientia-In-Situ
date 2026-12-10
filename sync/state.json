@@ -1,10 +1,10 @@
 {
  "lab": {
-  "commit": "1c02a108d370a8a95bd1ab85f01e1a7c52cf6718",
-  "subject": "V4.164: Manuscripts — sockets: image panels, equations, tables and notes connected to a section of the manuscript card, as widgets that drag between sections; values registered from anywhere; the manuscript in RM follows",
+  "commit": "a414ed234abcde448c61ff86aa2a8e11e681cdd3",
+  "subject": "V4.165: Scientia — fix: snipping a figure out of an HTML page works with the pen in writing mode (it wrote ink instead)",
   "date": "2026-12-10"
  },
- "cut": "8dec44c6234672c28b0fb9039478f689334c5cb3",
+ "cut": "3b3390f9c5f5246b7429695d28742e6ee01b388b",
  "names": [
   "DESKLAB",
   "LABSYNC",
