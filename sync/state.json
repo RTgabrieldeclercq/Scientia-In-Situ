@@ -1,10 +1,10 @@
 {
  "lab": {
-  "commit": "3a002314ab3f8b37590962b490dbe913a64390a8",
-  "subject": "V4.160: Scientia — fix: a link to a place in an HTML page (a contents list, \"back to top\") now goes there",
+  "commit": "be14839540ed8b12230689381b77470168636b36",
+  "subject": "V4.162: Scientia — fix: the pen's eraser end is quick again (each frame of erasing no longer copies and searches all of the note's ink)",
   "date": "2026-12-10"
  },
- "cut": "38e7934e12f8a49648cfba2cf368b3f0a8960475",
+ "cut": "af7cc182a9b05ae5f77f26156541810dec486214",
  "names": [
   "DESKLAB",
   "LABSYNC",
