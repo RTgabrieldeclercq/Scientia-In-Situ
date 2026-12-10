@@ -158,6 +158,7 @@ A note has a **header box** (title, type, profile fields, tags, ✎ for note det
 - **Move:** drag by the header. Boxes snap to 14 px and never overlap. Hold **Shift** while dragging to move one grid cell (14 px) at a time — a component, a region by its title, or a lasso selection.
 - **Resize:** drag the right edge or the corner grip — as large as you like, there is no limit. Image panels and slides keep their shape: drag their corner down and they grow both ways; PDFs, HTML pages and tables take any width and height. Hold **Shift** while you drag and it grows or shrinks one grid cell at a time, as Shift moves it (the cell is Settings → Moving around the paper → *A component settles to*).
 - **Title:** each component has a title line. **Tab** or **Enter** in the title moves to the text.
+- **New line, new component:** in the text, **Enter** writes a new line (on a list line, the next item), and **Shift+Enter** makes a new component below, the text split at the caret. Settings → Features → Writing in components → *A new component below* swaps the two back (Enter splits). A phone's keyboard has no Shift+Enter: use ＋ there.
 - **Stamp:** each component shows its full date and time (e.g. 16 Oct 2026 14:32). Click the stamp to move it to any date and time.
 - **⋯ menu:** edit, label as a structure, Data, materials & code…, Move to another note…, Delete component…
 - **Delete:** select the component and press **Delete**, or use ⋯ → Delete component. It goes at once, with no question — Ctrl+Z brings it back (the note says what went with it).
@@ -231,7 +232,7 @@ A slim grey bar lies along the bottom of the window. It shows where you are (pro
 | End a list | Enter on an empty item |
 | **Bold** / *italic* / underline | Ctrl+B / **Alt+I** / Ctrl+U (Ctrl+I is *cite*) |
 | Style for what you type next | Press the style key with nothing selected. Press it again, or type `:`, to stop. |
-| New line inside a list item | Shift+Enter |
+| New line inside a list item (no new marker) | Shift+Enter, when *A new component below* is set to Enter; with Shift+Enter (the default) there is none: Enter makes the next item |
 
 **Auto-replace as you type.** Backspace right after a replacement puts back what you typed. Each group can be switched off in Settings → Features → Writing in components.
 
@@ -385,13 +386,22 @@ A **Story** is a kind of component for telling — a talk, a paper's thread, a l
 ### Iterations
 An **Iteration** is the next version of a component: Run 2 of a report, the figure redone, the hypothesis reworded.
 - **Make one:** the component's ⋯ → **New iteration**, or Iteration in the kind label's list (double-click it), or `/iteration` with the component selected.
-- **What you get:** a blank component of the same type and kind, and the component now shows **one version at a time**, with all of them as **slides** in a column inside its left edge, like PowerPoint. It has the same size and label: an image panel keeps its grid, a table starts empty. An HTML page, a PDF or slides ask for the new version's file, and that file keeps its own name.
+- **What you get:** the same component, empty, and the component now shows **one version at a time**, with all of them as **slides** in a column inside its left edge, like PowerPoint.
+  - It keeps what the component has: its kind, title, size and fields. An image panel keeps its grid, a table its sheets, columns and header row (the rows empty), a plot its type, error bars and axes, a well plate its view and its key of colours (not its wells).
+  - A text version is a text component like any other: the caret goes into its text, and the text editor bar comes with it.
+  - An HTML page, a PDF or slides ask for the new version's file, and that file keeps its own name.
 - **The slides:** each shows a small picture of its version as it looks (its words, its images; a page or a PDF by its name), with v1, v2… above it. **Click a slide** to bring that version up; the column scrolls when there are many. **+** at its foot makes the next version. With the component selected, **↑ ↓** (or ← →) go through them. Picking a version in the version tag's menu brings it up too. The component is the slides' width wider, so the text keeps its room.
 - **Delete a version:** **×** on its slide, or right-click the slide → **Delete**. It goes at once and the others close up, numbered again: delete the first and the second becomes the first; with one left it is an ordinary component again. **Ctrl+Z** brings it back. With a pen hand, a touch on × does nothing (the palm).
 - **One size:** resize the component and every version takes the same width (and height, for a page or a PDF).
 - The version tag's menu offers **Spread out** (every version beside the one before, wired **next version**, each keeping its own size) and **Show as slides** to bring them back.
-- **How it improved:** under the new version, like an image panel's caption, is the question "How did v2 improve on v1?"; the caret waits there. What you write is kept with that version.
+- **How it improved:** under the new version, like an image panel's caption, is the question "How did v2 improve on v1?". For an image panel, a table or a file, the caret waits there. What you write is kept with that version.
 - **Which version:** each version shows **v1**, **v2**, **v3**… in its header. Click it to list every version, with how each improved, to go to one, or to make the next.
+- **What talks to which version:** a component wired to one of the versions says which, in its header: **→ v1** (or **↔ v1 v3** for several).
+  - The version on screen is filled; **click a number** to bring that version up.
+  - Its wire goes to the component even while that version is not on screen, and its tip names the version ("Stiffness claim · v1").
+  - While another version is up, a component that talks only about versions not on screen is **greyed**, its wire dotted. Select it or write in it and it is in full colour.
+  - "Plot which table?" names a table's versions ("Forces · v2").
+  - Settings → Features → **Links to a version** turns this off; **Grey out what talks to another version** keeps the v-numbers without the greying.
 - `/collection iteration` shows every version in the Atlas.
 - **Troubleshooting** is a component kind made for this: set it on an empty component and it starts with **Problem / Tried / Outcome**; each attempt is a new version, its slide named "attempt 2" (**+** under the slides for the next). It resolves a barrier and leads to a resolution, a decision or a method.
 
@@ -526,6 +536,11 @@ Open it with the ＋ **Quick cast** → **⋯** (everything that can go in this 
 ### Image panels
 - **Crop:** click an image. Draw any rectangle, or use Free / 1:1 / 4:3 / 3:4 / 16:9. ← ↑ → ↓ go to the other images, keeping each crop.
 - **Rearrange:** drag an image onto another to swap them, or drop a file on a cell.
+- **Between panels:** drag an image onto a cell of another panel. On an empty cell it moves there; on an image the two change panels. It takes its caption, crop, label and connections with it.
+  - When the panel it leaves has no image left, its **caption for the whole panel** doesn't move by itself. A dialog shows both captions: choose which one the panel keeps, and whether the other **becomes a text component** (under the panel, with its terms and structures) or **is deleted**. **Leave them as they are** changes nothing.
+  - The empty panel then goes, and its connections move to the panel the image went to. It stays, empty, when the whole panel is labelled, ink is glued to it, or it is bridged into another note.
+  - **Ctrl+Z** undoes the caption choice, and again the move.
+  - Settings → Features → Figures & decks → **When a dragged image leaves its panel empty** can skip the dialog: this panel keeps its caption (or takes the other when it has none), and the other becomes a text component.
 - **Grid:** the **2×2 ▾** button changes the grid and turns letters on or off.
 - **Labels:** each image has a letter, a caption and **+ label** (make it a structure). ⋯ → **Label the whole panel as…** does the same for the whole panel.
 - **⤢** maximises the panel. Resize it from the corner grip.
@@ -556,6 +571,7 @@ Open it with the ＋ **Quick cast** → **⋯** (everything that can go in this 
 - **Viewing:**
   - PDF: **Pages** scrolls through them; **One at a time** pages with ‹ › (or ← →).
   - ⤢ maximise, ↗ open in a new tab, Replace, and resize from the corner.
+  - **A link to a place in the page** (a contents list, "back to top", a figure reference) scrolls the page there, on the note and maximised. The place is outlined a moment, and a folded section around it opens.
 - **Quoting:**
   - **Select text** in a PDF or HTML page (mouse or pen) and pick from the menu: a **structure** (letter keys), a plain highlight colour, **❝ Quote here**, or **Connect to…**.
   - A quote becomes a component beside the file with "❝ from file, p. N"; click that line to scroll back to the passage.
