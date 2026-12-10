@@ -1,10 +1,10 @@
 {
  "lab": {
-  "commit": "a414ed234abcde448c61ff86aa2a8e11e681cdd3",
-  "subject": "V4.165: Scientia — fix: snipping a figure out of an HTML page works with the pen in writing mode (it wrote ink instead)",
+  "commit": "1954d54ec29c543780126906b3ddce7f586e901c",
+  "subject": "V4.166: Scientia — fix: snipping a page written in newer CSS colours (color(), color-mix(), oklch(), lab()) no longer says \"Could not snip that\"",
   "date": "2026-12-10"
  },
- "cut": "3b3390f9c5f5246b7429695d28742e6ee01b388b",
+ "cut": "1c2265fb0d0fa3e8147d9c0e619e3bdcd8c6df4c",
  "names": [
   "DESKLAB",
   "LABSYNC",
