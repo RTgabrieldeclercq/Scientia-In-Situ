@@ -1,10 +1,10 @@
 {
  "lab": {
-  "commit": "34b2e41712d2f4f19d612bb1840e746ba0e46866",
-  "subject": "V4.117: Scientia — the sync dot says how sync stands: green only when it knows it is in step, a ring and a progress bar while it syncs (how far), orange when it cannot reach the cloud and will catch up, red for any error; on the website, a paired device, a phone and the lab app on a computer",
-  "date": "2026-12-02"
+  "commit": "3a002314ab3f8b37590962b490dbe913a64390a8",
+  "subject": "V4.160: Scientia — fix: a link to a place in an HTML page (a contents list, \"back to top\") now goes there",
+  "date": "2026-12-10"
  },
- "cut": "5d4f09d56953dbe067fb8d9914aa73ef6d34cce7",
+ "cut": "38e7934e12f8a49648cfba2cf368b3f0a8960475",
  "names": [
   "DESKLAB",
   "LABSYNC",
