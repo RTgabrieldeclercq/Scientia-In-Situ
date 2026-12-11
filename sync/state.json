@@ -1,10 +1,10 @@
 {
  "lab": {
-  "commit": "2cd99bbef2238e0677a041781add18b159949436",
-  "subject": "V4.112: Scientia — fix: ink folded away in a region is out of the pen's reach — a stroke written where it lay makes new, visible ink (it joined the hidden ink and vanished); the eraser, lasso, fill, loop and dumbbell leave it alone",
-  "date": "2026-11-23"
+  "commit": "961df7954a09b3132ae87b91a138c77da2a57481",
+  "subject": "V4.168: Scientia — every image panel shows its letters (snips, clips, photos, one pasted picture too), unless its own menu hid them",
+  "date": "2026-12-10"
  },
- "cut": "0bb2141a22c90b4df5cd0cd2567f91e90942c4ea",
+ "cut": "913ae592c246b54c69a4d191c0e90b180b0aa58f",
  "names": [
   "DESKLAB",
   "LABSYNC",

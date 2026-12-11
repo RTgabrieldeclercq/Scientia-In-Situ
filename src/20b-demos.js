@@ -79,13 +79,13 @@ FEAT.demo("edgepan", { by: "", at: "2026-11-18", use: "In full screen, rest the 
     [16.4,"A quick brush against the edge moves nothing"]] });
 /* /demo:edgepan */
 /* demo:syncdot */
-FEAT.demo("syncdot", { by: "", at: "2026-11-18", use: "One dot tells you whether your devices are in step.",
-  video: "demos/syncdot.mp4", poster: "demos/syncdot.jpg", v: "d7bd8897", w: 1560, h: 975, dur: 29.6, kb: 216,
+FEAT.demo("syncdot", { by: "", at: "2026-12-02", use: "One dot tells you whether your devices are in step.",
+  video: "demos/syncdot.mp4", poster: "demos/syncdot.jpg", v: "e6313b95", w: 1560, h: 975, dur: 31.5, kb: 253,
   steps: [
-    [0,"The dot left of Search is green: all is well. Click it to read how things stand"],
-    [8,"The connection goes: the dot turns red"],
-    [11.9,"You can go on working meanwhile. Click the dot: it says what is wrong, in a word"],
-    [24,"When the connection is back, so is the green"]] });
+    [1.1,"The dot left of Search is green: all is well. Click it to read how things stand"],
+    [8.9,"The connection goes: the dot turns orange — nothing is lost, it catches up on its own"],
+    [12.9,"You can go on working meanwhile. Click the dot: it says what is wrong, in a word"],
+    [25.6,"When the connection is back, so is the green"]] });
 /* /demo:syncdot */
 /* demo:webcap */
 FEAT.demo("webcap", { by: "", at: "2026-11-18", use: "Keep a web page in a note exactly as it was the day you saved it, even if the site later changes or goes.",
@@ -623,12 +623,12 @@ FEAT.demo("calendar", { by: "Gabe", at: "2026-11-21", use: "Plan the week around
     [38.1,"Month view: the whole month at a glance, with the experiment on its new day"]] });
 /* /demo:calendar */
 /* demo:camera */
-FEAT.demo("camera", { by: "Gabe", at: "2026-11-21", use: "Snap a plate or a gel with the camera straight into the note you are writing: the picture becomes a 1×1 image panel, without leaving the page.",
-  video: "demos/camera.mp4", poster: "demos/camera.jpg", v: "d94fc06f", w: 1560, h: 975, dur: 22.9, kb: 386,
+FEAT.demo("camera", { by: "Gabe", at: "2026-12-10", use: "Snap a plate or a gel with the camera straight into the note you are writing: the picture becomes a 1×1 image panel, without leaving the page.",
+  video: "demos/camera.mp4", poster: "demos/camera.jpg", v: "66d4ee9f", w: 1560, h: 975, dur: 19, kb: 349,
   steps: [
-    [1.2,"In the note, open the ＋ Quick cast at the bottom and choose Photo"],
-    [7.9,"The camera shows what it sees, live: point it at the plate and press Take"],
-    [13.5,"The picture is held for a look, with Retake beside it: this one is good, so Use it — it lands in the note as a 1×1 image panel"]] });
+    [1.1,"In the note, open the ＋ Quick cast at the bottom and choose Photo"],
+    [6.5,"The camera shows what it sees, live: point it at the plate and press Take"],
+    [10.2,"The picture is held for a look, with Retake beside it: this one is good, so Use it — it lands in the note as a 1×1 image panel"]] });
 /* /demo:camera */
 /* demo:challenges */
 FEAT.demo("challenges", { by: "Gabe", at: "2026-11-21", use: "Note a weakness in the literature, backed by the paper that shows it, and keep it apart from the barriers of your own project: a Challenge must be cited by a paper, and it is never counted as one of your open barriers.",

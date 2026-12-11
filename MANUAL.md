@@ -93,13 +93,24 @@ Switching tabs, the page slides in from the side of the tab you chose and the un
 |---|---|
 | ✎ | Capture: a quick note to today's day note (Ctrl+Shift+Space). |
 | 🔔 | Reminders. The badge counts what's due in the next 24 h, red if something is overdue. |
-| Sync dot | This browser and your phones and tablets, in step with the record on your computer (§21). Green = in sync. Blue with a number = sending. Grey = computer unreachable. ⚠ = a conflict to resolve. Click it for Try now and the decisions. |
+| Sync dot | This browser and your phones and tablets, in step with the record on your computer (§21). Green = in step (nothing waits either way). Teal, with a ring filling and a bar under the header = syncing, and how far. Orange = no answer (offline, or your computer out of reach): it goes on trying and catches up on its own. Red = an error, said in one sentence. ⚠ = a conflict to resolve. Click it for Try now and the decisions. |
 | ◎ | Focus session (§11). |
 | ☀/☾ | Light/dark theme. |
 | ⟳ | Reload. |
 | Red pill | A recording in progress; click it to go there. |
 
 ---
+
+### The sync dot
+A small dot in the header, left of Search, says how this browser (or a phone or tablet paired with your computer) stands with the record on your computer (§21):
+
+- **Green:** in step. The last answer said nothing more is waiting, and nothing of yours is waiting to go. On the computer itself: saved in the notebook folder.
+- **Teal, with a ring filling round the dot and a bar along the foot of the header:** syncing, and how far it has come. It shows when a device catches up after a time away ("Receiving changes — 1,240 of 2,518"), when many changes go out ("Sending 900 changes") and when a new device loads the whole notebook (by its megabytes). A save of a moment leaves the dot green.
+- **Orange:** no answer. You are offline, or your computer can't be reached right now (asleep, or the app closed). Nothing is lost: what you write waits here, and it catches up on its own.
+- **Red:** an error, in one plain sentence ("your computer answered receiving with an error (500)"). It keeps trying, and turns green again once it works. Red also when your computer has not answered for five minutes while there is a connection.
+- **⚠:** two devices changed the same thing. Click it to decide.
+
+Click it for the details and **Try now**. Settings → Features → Sync dot → *A progress bar while it syncs* turns the bar off; the ring still fills.
 
 ### The Atlas
 - **What it shows:** the notebook as nests in three dimensions. The notebook is a sphere; your projects are spheres packed inside it; each note is a sphere packed inside its project, holding its components (with their kinds' colours) and structures as dots. A **term, a paper or a person orbits the nest it belongs to most** — the note that holds most of its mentions, else the project, else the notebook — on a ring just outside it; the faint threads from a satellite to the dots inside say why it orbits there.
@@ -137,6 +148,7 @@ A note has a **header box** (title, type, profile fields, tags, ✎ for note det
 - **Move:** drag by the header. Boxes snap to 14 px and never overlap. Hold **Shift** while dragging to move one grid cell (14 px) at a time — a component, a region by its title, or a lasso selection.
 - **Resize:** drag the right edge or the corner grip — as large as you like, there is no limit. Image panels and slides keep their shape: drag their corner down and they grow both ways; PDFs, HTML pages and tables take any width and height. Hold **Shift** while you drag and it grows or shrinks one grid cell at a time, as Shift moves it (the cell is Settings → Moving around the paper → *A component settles to*).
 - **Title:** each component has a title line. **Tab** or **Enter** in the title moves to the text.
+- **New line, new component:** in the text, **Enter** writes a new line (on a list line, the next item), and **Shift+Enter** makes a new component below, the text split at the caret. Settings → Features → Writing in components → *A new component below* swaps the two back (Enter splits). A phone's keyboard has no Shift+Enter: use ＋ there.
 - **Stamp:** each component shows its full date and time (e.g. 16 Oct 2026 14:32). Click the stamp to move it to any date and time.
 - **⋯ menu:** edit, label as a structure, Data, materials & code…, Move to another note…, Delete component…
 - **Delete:** select the component and press **Delete**, or use ⋯ → Delete component. It goes at once, with no question — Ctrl+Z brings it back (the note says what went with it).
@@ -210,7 +222,7 @@ A slim grey bar lies along the bottom of the window. It shows where you are (pro
 | End a list | Enter on an empty item |
 | **Bold** / *italic* / underline | Ctrl+B / **Alt+I** / Ctrl+U (Ctrl+I is *cite*) |
 | Style for what you type next | Press the style key with nothing selected. Press it again, or type `:`, to stop. |
-| New line inside a list item | Shift+Enter |
+| New line inside a list item (no new marker) | Shift+Enter, when *A new component below* is set to Enter; with Shift+Enter (the default) there is none: Enter makes the next item |
 
 **Auto-replace as you type.** Backspace right after a replacement puts back what you typed. Each group can be switched off in Settings → Features → Writing in components.
 
@@ -364,13 +376,22 @@ A **Story** is a kind of component for telling — a talk, a paper's thread, a l
 ### Iterations
 An **Iteration** is the next version of a component: Run 2 of a report, the figure redone, the hypothesis reworded.
 - **Make one:** the component's ⋯ → **New iteration**, or Iteration in the kind label's list (double-click it), or `/iteration` with the component selected.
-- **What you get:** a blank component of the same type and kind, and the component now shows **one version at a time**, with all of them as **slides** in a column inside its left edge, like PowerPoint. It has the same size and label: an image panel keeps its grid, a table starts empty. An HTML page, a PDF or slides ask for the new version's file, and that file keeps its own name.
+- **What you get:** the same component, empty, and the component now shows **one version at a time**, with all of them as **slides** in a column inside its left edge, like PowerPoint.
+  - It keeps what the component has: its kind, title, size and fields. An image panel keeps its grid, a table its sheets, columns and header row (the rows empty), a plot its type, error bars and axes, a well plate its view and its key of colours (not its wells).
+  - A text version is a text component like any other: the caret goes into its text, and the text editor bar comes with it.
+  - An HTML page, a PDF or slides ask for the new version's file, and that file keeps its own name.
 - **The slides:** each shows a small picture of its version as it looks (its words, its images; a page or a PDF by its name), with v1, v2… above it. **Click a slide** to bring that version up; the column scrolls when there are many. **+** at its foot makes the next version. With the component selected, **↑ ↓** (or ← →) go through them. Picking a version in the version tag's menu brings it up too. The component is the slides' width wider, so the text keeps its room.
 - **Delete a version:** **×** on its slide, or right-click the slide → **Delete**. It goes at once and the others close up, numbered again: delete the first and the second becomes the first; with one left it is an ordinary component again. **Ctrl+Z** brings it back. With a pen hand, a touch on × does nothing (the palm).
 - **One size:** resize the component and every version takes the same width (and height, for a page or a PDF).
 - The version tag's menu offers **Spread out** (every version beside the one before, wired **next version**, each keeping its own size) and **Show as slides** to bring them back.
-- **How it improved:** under the new version, like an image panel's caption, is the question "How did v2 improve on v1?"; the caret waits there. What you write is kept with that version.
+- **How it improved:** under the new version, like an image panel's caption, is the question "How did v2 improve on v1?". For an image panel, a table or a file, the caret waits there. What you write is kept with that version.
 - **Which version:** each version shows **v1**, **v2**, **v3**… in its header. Click it to list every version, with how each improved, to go to one, or to make the next.
+- **What talks to which version:** a component wired to one of the versions says which, in its header: **→ v1** (or **↔ v1 v3** for several).
+  - The version on screen is filled; **click a number** to bring that version up.
+  - Its wire goes to the component even while that version is not on screen, and its tip names the version ("Stiffness claim · v1").
+  - While another version is up, a component that talks only about versions not on screen is **greyed**, its wire dotted. Select it or write in it and it is in full colour.
+  - "Plot which table?" names a table's versions ("Forces · v2").
+  - Settings → Features → **Links to a version** turns this off; **Grey out what talks to another version** keeps the v-numbers without the greying.
 - `/collection iteration` shows every version in the Atlas.
 - **Troubleshooting** is a component kind made for this: set it on an empty component and it starts with **Problem / Tried / Outcome**; each attempt is a new version, its slide named "attempt 2" (**+** under the slides for the next). It resolves a barrier and leads to a resolution, a decision or a method.
 
@@ -505,6 +526,11 @@ Open it with **+ Insert** on the bar at the bottom of the note, or right-click t
 ### Image panels
 - **Crop:** click an image. Draw any rectangle, or use Free / 1:1 / 4:3 / 3:4 / 16:9. ← ↑ → ↓ go to the other images, keeping each crop.
 - **Rearrange:** drag an image onto another to swap them, or drop a file on a cell.
+- **Between panels:** drag an image onto a cell of another panel. On an empty cell it moves there; on an image the two change panels. It takes its caption, crop, label and connections with it.
+  - When the panel it leaves has no image left, its **caption for the whole panel** doesn't move by itself. A dialog shows both captions: choose which one the panel keeps, and whether the other **becomes a text component** (under the panel, with its terms and structures) or **is deleted**. **Leave them as they are** changes nothing.
+  - The empty panel then goes, and its connections move to the panel the image went to. It stays, empty, when the whole panel is labelled, ink is glued to it, or it is bridged into another note.
+  - **Ctrl+Z** undoes the caption choice, and again the move.
+  - Settings → Features → Figures & decks → **When a dragged image leaves its panel empty** can skip the dialog: this panel keeps its caption (or takes the other when it has none), and the other becomes a text component.
 - **Grid:** the **2×2 ▾** button changes the grid and turns letters on or off.
 - **Labels:** each image has a letter, a caption and **+ label** (make it a structure). ⋯ → **Label the whole panel as…** does the same for the whole panel.
 - **⤢** maximises the panel. Resize it from the corner grip.
@@ -534,6 +560,7 @@ Open it with **+ Insert** on the bar at the bottom of the note, or right-click t
 - **Viewing:**
   - PDF: **Pages** scrolls through them; **One at a time** pages with ‹ › (or ← →).
   - ⤢ maximise, ↗ open in a new tab, Replace, and resize from the corner.
+  - **A link to a place in the page** (a contents list, "back to top", a figure reference) scrolls the page there, on the note and maximised. The place is outlined a moment, and a folded section around it opens.
 - **Quoting:**
   - **Select text** in a PDF or HTML page (mouse or pen) and pick from the menu: a **structure** (letter keys), a plain highlight colour, **❝ Quote here**, or **Connect to…**.
   - A quote becomes a component beside the file with "❝ from file, p. N"; click that line to scroll back to the passage.
@@ -810,6 +837,13 @@ A view is a saved query that updates as your notes change.
 - **How it's read:** by **Windows' own handwriting recognizer** on your computer. Cursive works, it's offline, and there's nothing to install. iPad ink is read by the computer too.
 - **Settings → Notebook & devices → Handwriting** shows the recognizer and lets you pick a language. Add languages in Windows: Settings → Time & language → Language & region → ⋯ → Language options → Handwriting.
 
+### Photos from the camera
+- **Open it:** ＋ Quick cast → **Photo**, or **/photo** in a note. What the camera sees shows live; **Take** holds the picture.
+- **Then:** **Use it** puts it in the note as a 1×1 image panel ("Photo · 16:20") in the middle of what you see. **As a float** puts it there with the cloud: a float, waiting for the note it belongs in (/float in that note brings it). **Retake** goes back. One Ctrl+Z takes the photo out.
+- **Which camera:** the front one first, each time (Settings → Features → Photo from the camera: or the back). With two cameras, a button under the picture names the other one and switches ("⇄ Back camera").
+- **Zoom:** the buttons over the picture (1× 2× 3×), or a pinch (on a trackpad too; Ctrl+wheel with a mouse). A phone's or tablet's camera zooms itself; on a computer the picture is enlarged round your fingers (drag to move it), and the photo is the part you see.
+- **Where there is no camera** (no permission, none attached), your device's own camera or a file chooser opens instead.
+
 ---
 
 ## 18. Recordings
@@ -888,6 +922,26 @@ Your computer is the hub. Open **Settings → Notebook & devices → Devices** a
   - **Reminders**.
 - **Notes on the phone** open as a single column. ⋯ → **Use the full layout** switches to the canvas; tablets get it by default.
 - **Remove** a device in Settings → Notebook & devices → Devices to stop it at once.
+
+### The notebook on this device (offline)
+On any device — an iPad, an iPhone, an Android phone or tablet, a Mac, a Windows PC, a Chromebook — paired with your computer, the notebook can live on the device: it opens and works without a connection, and what you write goes to your computer as soon as it can be reached.
+
+- **Keep it:** Settings → Notebook & devices → Devices → **Keep it on this device**. The card shows where this device stands:
+  - **Opens offline** — the page and its files are kept on the device;
+  - **Kept by the browser** — the browser has agreed not to clear the notebook's storage;
+  - **Installed**;
+  - **Your computer** — in step, or offline with the changes waiting;
+  - **Space used**.
+- **Install it too.** The card shows the steps for the device you are on:
+  - **iPad, iPhone:** Share → **Add to Home Screen** (in Safari, or from the menu in Chrome and Edge). Open it from the Home Screen and pair it there: the installed app keeps its own storage.
+  - **Android:** Chrome ⋮ → **Install app** (Samsung Internet ≡ → Add page to → Home screen; Firefox ⋮ → Install).
+  - **Mac:** Safari → File → **Add to Dock** (macOS Sonoma or later; pair it again in it), or Chrome or Edge → the install icon in the address bar.
+  - **Windows, Chromebook, Linux:** Chrome or Edge → the install icon in the address bar.
+  - **Firefox on a computer** cannot install a site as an app. Kept, the notebook still opens offline in Firefox.
+  - From then on it opens from its icon, works offline and keeps itself, with no button pressed.
+- **Changes made offline** wait on the device. They go when the app is open and the computer can be reached; an iPad does not sync in the background.
+- **Refresh its files** fetches anything not kept yet. **Stop keeping it** takes the page back out; your notes stay and sync as before.
+- **Settings → Features → The notebook on this device:** the switch for this device, and *Keep it when installed*.
 - **Done only on the computer:** importing, starting empty and switching notebooks.
 
 ---

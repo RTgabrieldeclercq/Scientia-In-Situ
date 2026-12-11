@@ -9,11 +9,26 @@
    caption below is a normal text with terms, links and structures.
    An empty image can be the lab's whiteboard instead, drawn on in the whole
    window (13zzd); the pen also writes on the images themselves (13zzc).
+   V4.158: an image can be dragged onto another panel's cell (FIG.take, at
+   the end of this file), with its caption; the caption for the whole panel
+   it leaves is asked about.
+   V4.167: the letters are white or black, as Settings → Figures & decks →
+   Panel letters says (FIG.lk).
+   V4.168: every image panel shows its letters — a clip, a snip, a photo,
+   one pasted image too — unless Hide panel letters (its layout button or
+   its ⋯ menu) hid them: fig.noLetters (FIG.ltr). The old fig.letters = false
+   those panels were made with no longer hides anything; fig.letters follows
+   noLetters on each save, for an older copy of the app that reads it.
    ========================================================================== */
 const FIG = {
   GAP: 4, PRESETS: [[1, 1], [1, 2], [1, 3], [1, 4], [2, 1], [2, 2], [2, 3], [3, 2], [3, 3], [4, 1]],
   cells(b) { const F = b.fig; const n = F.rows * F.cols; F.cells = F.cells || []; while (F.cells.length < n) F.cells.push({ id: uid('fc') }); return F.cells.slice(0, n); },
   letter: i => String.fromCharCode(65 + (i % 26)) + (i >= 26 ? Math.floor(i / 26) : ''),
+  /** V4.167: the letters' colour from Settings: '.k' makes them black (with a white edge), '' white (with a dark one). */
+  lk: () => (FEAT.tune('figures', 'letters') === 'black' ? '.k' : ''),
+  /** V4.168: does the panel show its letters? Yes, unless its own menu hid them. */
+  ltr: F => !(F && F.noLetters),
+  toggleLetters(b) { if (FIG.ltr(b.fig)) b.fig.noLetters = true; else delete b.fig.noLetters; FIG.save(b); changed(); },
   aspect(c) { if (c.board && !c.media) { const e = BOARD.crop(c.board); return e ? clamp(e.w / e.h, .25, 4) : (c.board.w || 4) / (c.board.h || 3); } const m = c.media && MEDIA.get(c.media); if (!m || !m.w || !m.h) return 4 / 3; const k = c.crop || { x: 0, y: 0, w: 1, h: 1 }; return (k.w * m.w) / (k.h * m.h); },
   /** Sizes for every cell: a row's images share a height and fill the width exactly. */
   layout(b, W) {
@@ -22,7 +37,7 @@ const FIG = {
       row.forEach((c, i) => out.push({ c, w: as[i] * H, h: H, r, i: r * F.cols + i })); }
     return out;
   },
-  save(b) { b.modified = isoLocal(new Date()); FIG.syncText(b); DB.put('blocks', b); const d = M.doc(b.docId); d && M.touchDoc(d); },
+  save(b) { b.modified = isoLocal(new Date()); b.fig.letters = FIG.ltr(b.fig); FIG.syncText(b); DB.put('blocks', b); const d = M.doc(b.docId); d && M.touchDoc(d); },
   /** The searchable text: letters, captions and file names (the caption editor keeps its own text). */
   syncText(b) { b.fig.index = FIG.cells(b).map((c, i) => { const m = c.media && MEDIA.get(c.media); return m ? `${FIG.letter(i)}: ${c.caption || ''} ${m.name || ''}`.trim() : c.board ? `${FIG.letter(i)}: ${c.caption || ''} whiteboard`.trim() : ''; }).filter(Boolean).join(' · '); },
   create(d, p, rows, cols, files) {
@@ -88,7 +103,7 @@ const FIG = {
           if (m) { const k = c.crop || { x: 0, y: 0, w: 1, h: 1 }, iw = w / k.w, ih = hh / k.h; frame.append(MEDIA.el(m, { style: { position: 'absolute', width: iw + 'px', height: ih + 'px', left: -k.x * iw + 'px', top: -k.y * ih + 'px', maxWidth: 'none', pointerEvents: 'none' } })); }
           else if (wb) frame.append(BOARD.preview(c.board));
           else frame.append(h('div.fg-empty', h('span.fg-add', '+ image'), ro ? null : h('button.fg-wb', { title: 'A whiteboard instead of an image (the lab’s board) — it fills the window to draw on', on: { click: e => { e.stopPropagation(); BOARD.make(M.block(b.id), i); } } }, '✎ Whiteboard')));
-          if (F.letters !== false && (m || wb)) frame.append(h('span.fg-letter', FIG.letter(i)));
+          if (FIG.ltr(F) && (m || wb)) frame.append(h('span.fg-letter' + FIG.lk(), FIG.letter(i)));
           // V3.942 — a whiteboard crops to its drawing, like an image (a click still opens all of it); or shows the whole page
           if (wb && !ro && !wb.lab) { const on = wb.crop !== false; frame.append(h('button.fg-wbcrop', { title: on ? 'Cropped to the drawing — show the whole page instead' : 'Crop to the drawing, like an image (the board stays whole: a click opens it)',
             on: { click: e => { e.stopPropagation(); const cur = M.block(b.id), cc = FIG.cells(cur)[i]; if (!cc || !cc.board) return; if (on) cc.board.crop = false; else delete cc.board.crop; FIG.save(cur); changed(); } } }, on ? 'Whole page' : 'Crop to the drawing')); }
@@ -101,7 +116,8 @@ const FIG = {
             frame.addEventListener('dragleave', () => frame.classList.remove('over'));
             frame.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); frame.classList.remove('over');
               if (e.dataTransfer.files && e.dataTransfer.files.length) { const cur = M.block(b.id); FIG.cells(cur)[i].media = null; delete FIG.cells(cur)[i].board; return FIG.addFiles(cur, [...e.dataTransfer.files], i); }
-              const [bid, j] = (e.dataTransfer.getData('text/fig') || '').split(':'); if (bid !== b.id || +j === i) return; const cur = M.block(b.id), cs = FIG.cells(cur), t = cs[+j]; cur.fig.cells[+j] = cs[i]; cur.fig.cells[i] = t; FIG.save(cur); changed(); });
+              const [bid, j] = (e.dataTransfer.getData('text/fig') || '').split(':'); if (!bid) return; if (bid !== b.id) return FIG.take(bid, +j, b.id, i);   // V4.158: from another panel
+              if (+j === i) return; const cur = M.block(b.id), cs = FIG.cells(cur), t = cs[+j]; cur.fig.cells[+j] = cs[i]; cur.fig.cells[i] = t; FIG.save(cur); changed(); });
           }
           const cap = ro ? (c.caption ? h('div.fg-cap', c.caption) : null) : m || wb ? h('input.fg-cap', { value: c.caption || '', title: c.caption || '', placeholder: FIG.letter(i) + ' caption', on: { pointerdown: e => e.stopPropagation(), keydown: e => { e.stopPropagation(); if (e.key === 'Enter') e.target.blur(); },
             change: e => { const cur = M.block(b.id), cc = FIG.cells(cur)[i]; cc.caption = e.target.value.trim(); if (cc.itemId && M.item(cc.itemId)) M.setItem(M.item(cc.itemId), { text: cc.caption || 'Panel ' + FIG.letter(i) }); FIG.save(cur); } } }) : null;
@@ -137,7 +153,7 @@ const FIG = {
       const keep = [...have, ...FIG.cells(b).filter(x => !x.media && !x.board)]; b.fig.rows = r; b.fig.cols = c; b.fig.cells = keep.slice(0, n); FIG.cells(b); FIG.save(b); changed(); };
     ctxMenu(e.clientX, e.clientY + 8, [{ head: 'Panel layout (rows × columns)' }, ...FIG.PRESETS.map(([r, c]) => ({ label: (r === b.fig.rows && c === b.fig.cols ? '✓ ' : '') + r + ' × ' + c, run: () => set(r, c) })),
       { label: 'Custom…', run: async () => { const v = await askText('Rows × columns', 'e.g. 2x3', b.fig.rows + 'x' + b.fig.cols); const m = /^(\d+)\s*[x×*]\s*(\d+)$/.exec(v || ''); if (m && +m[1] > 0 && +m[2] > 0 && +m[1] * +m[2] <= 36) set(+m[1], +m[2]); else if (v) toast('Use rows×columns, up to 36 cells'); } },
-      'sep', { label: (b.fig.letters !== false ? 'Hide' : 'Show') + ' panel letters', run: () => { b.fig.letters = b.fig.letters === false; FIG.save(b); changed(); } }]);
+      'sep', { label: (FIG.ltr(b.fig) ? 'Hide' : 'Show') + ' panel letters', run: () => FIG.toggleLetters(M.block(b.id)) }]);
   },
 
   /* ---------------- crop: any rectangle on the full image ---------------- */
@@ -216,6 +232,7 @@ WIDGETS.figure = { label: 'image panel', w: 560, body: FIG.body, menu: b => [
   { label: 'Maximise', run: () => FIG.max(b) },
   { label: 'Layout…', run: () => { const box = $(`.box[data-id="${b.id}"] .fg-bar .btn`); box && box.click(); } },
   { label: b.fig && b.fig.itemId && M.item(b.fig.itemId) ? 'Whole panel: ' + KIND[M.item(b.fig.itemId).kind].label : 'Label the whole panel as…', run: ev => FIG.kindMenu(ev || { clientX: innerWidth / 2, clientY: 200 }, 'The whole panel is…', k => FIG.labelPanel(M.block(b.id), k), b.fig && b.fig.itemId && (M.item(b.fig.itemId) || {}).kind) },
+  { label: (FIG.ltr(b.fig) ? 'Hide' : 'Show') + ' panel letters', run: () => FIG.toggleLetters(M.block(b.id)) },
   { label: 'Add images…', run: () => FIG.pick(b, 0) }] };
 INSERTS.push({ id: 'figure', group: 'Widgets', icon: '▦', label: 'Image panel…', sub: '1×1, 1×2, 2×2… or any m×n; start empty; flush to each image; crop, letters, captions, labels', run: (d, p) => FIG.insert(d, p) });
 
@@ -223,3 +240,161 @@ INSERTS.push({ id: 'figure', group: 'Widgets', icon: '▦', label: 'Image panel�
 { const rebuild = IX.rebuild.bind(IX); IX.rebuild = (...a) => { const r = rebuild(...a);
   DB.where('blocks', b => b.kind === 'figure' && b.fig && b.status !== 'removed').forEach(b => { const ids = [b.fig.itemId, ...(b.fig.cells || []).map(c => c.itemId)].filter(id => id && M.item(id)); if (!ids.length) return; const cur = IX.blockItems.get(b.id) || []; IX.blockItems.set(b.id, [...new Set([...cur, ...ids])]); });
   return r; }; }
+
+/* ==========================================================================
+   V4.158 · An image dragged from one panel onto another (Gabe: "Dragging an
+   image to a panel adds it to that panel along with the captions, etc...
+   For example, two images snipped out of an HTML report with written
+   captions for the individual images and for the whole panel. You modify
+   the image panel of one to be a 1x2, and drag the other image to that
+   empty image slot. The image gets added and moves the caption with it, but
+   the overall caption for the image panel doesn't automatically, with a
+   prompt to the user for which one he wants to keep, wants to delete the
+   other, or wants to convert it to a text component.")
+   • Onto an empty cell it moves there; onto an image the two change panels
+     (take). It takes what is its own: its caption, crop, structure label
+     (which now comes from its new panel), whiteboard, and the connections
+     drawn to that image (rehome). One Ctrl+Z.
+   • A panel left without an image still has its caption for the whole
+     panel (its own text, with its terms and structures). That one does not
+     move by itself: a dialog shows both captions — which one the panel
+     keeps, and whether the other becomes a text component (under the panel)
+     or is deleted; "Leave them" changes nothing (captionAsk). Settings →
+     Features → Figures & decks → "When an image leaves its panel empty" can
+     skip the dialog: this panel keeps its caption (or takes the other when
+     it has none) and the other becomes a text component.
+   • The empty panel then goes, its connections to the whole panel moving to
+     the panel the image went to — unless ink is glued to it, the whole
+     panel is labelled, or it is bridged into another note (keeps). The
+     caption's choice and the removal are one Ctrl+Z; the move another.
+   ========================================================================== */
+Object.assign(FIG, {
+  hasImage: b => FIG.cells(b).some(c => c.media || c.board),
+  /** The caption for the whole panel: its own text. */
+  capText: b => (((b && b.body && b.body.text) || '').replace(/￼/g, ' ')).trim(),
+  /** An image's own things follow it from one panel to the other: its structure label, the connections drawn to it (keyed by its media). */
+  rehome(c, from, to) {
+    if (c.itemId) { const it = M.item(c.itemId), d = M.doc(to.docId); if (it && it.originBlockId === from.id) { Object.assign(it, { originBlockId: to.id, originDocId: to.docId, projectId: d ? d.projectId : it.projectId, modified: isoLocal(new Date()) }); DB.put('items', it); } }
+    if (!c.media) return;
+    DB.where('wires', w => (w.from === from.id && w.fromCell === c.media) || (w.to === from.id && w.toCell === c.media)).forEach(w => {
+      const x = Object.assign({}, w); if (x.from === from.id && x.fromCell === c.media) x.from = to.id; if (x.to === from.id && x.toCell === c.media) x.to = to.id;
+      if (x.from === x.to && (x.fromCell || '') === (x.toCell || '')) DB.del('wires', w.id); else DB.put('wires', x); });
+  },
+  /** One undo step for fn, whatever it calls on the way (changed() starts a new step each time, M.addBlock calls it). */
+  oneStep(label, fn) { const bg = DB.beginGroup; DB.beginGroup(label); DB.beginGroup = () => { }; try { return fn(); } finally { DB.beginGroup = bg; DB.beginGroup(); } },
+  /** Image j of panel fromId dropped on cell i of panel toId. */
+  take(fromId, j, toId, i) {
+    const A = M.block(toId), B = M.block(fromId); if (!A || !B || A.id === B.id || A.kind !== 'figure' || B.kind !== 'figure' || A.status === 'removed' || B.status === 'removed') return;
+    const src = FIG.cells(B)[j], dst = FIG.cells(A)[i]; if (!src || !dst || !(src.media || src.board)) return;
+    const swap = !!(dst.media || dst.board);
+    FIG.oneStep('move-image', () => {
+      A.fig.cells[i] = src; B.fig.cells[j] = swap ? dst : { id: uid('fc') };
+      FIG.rehome(src, B, A); if (swap) FIG.rehome(dst, A, B);
+      if (A.ph) delete A.ph;   // a template's placeholder becomes a real panel (V4.68)
+      FIG.save(A); FIG.save(B); });
+    IX.rebuild(); changed();
+    const what = src.caption ? '“' + snippet(src.caption, 30) + '”' : 'The image', to = '“' + snippet(A.label || 'Image panel', 30) + '”';
+    if (swap) return toast(what + ' and the image it was dropped on changed panels, each with its caption · Ctrl+Z puts them back', 4200);
+    if (FIG.hasImage(B)) return toast(what + ' moved to ' + to + ', with its caption · Ctrl+Z puts it back', 4200);
+    setTimeout(() => FIG.emptied(A.id, B.id), 60);
+  },
+  /** What keeps an empty panel on the paper ('' when nothing does). */
+  keeps(B) {
+    const why = [];
+    if (B.fig && B.fig.itemId && M.item(B.fig.itemId)) why.push('the whole panel is labelled');
+    if (typeof INK !== 'undefined' && INK.blocks(B.docId).some(x => x.glue && x.glue.to === B.id && x.status !== 'removed')) why.push('ink is glued to it');
+    if (DB.where('blocks', x => x.kind === 'ref' && x.refBlockId === B.id && x.status !== 'removed').length) why.push('it is bridged into another note');
+    return why.join(' and ');
+  },
+  /** Panel B has no image left: its caption is asked about (or settled as the setting says), then B goes when nothing keeps it. */
+  emptied(aId, bId) {
+    const A = M.block(aId), B = M.block(bId); if (!A || !B || B.status === 'removed') return;
+    if (!FIG.capText(B)) return FIG.settle(A, B, null);
+    if (FEAT.tune('figures', 'captions') === 'text') return FIG.settle(A, B, FIG.capText(A) ? { keep: 'a', other: 'text' } : { keep: 'b' });
+    FIG.captionAsk(A, B);
+  },
+  /** The dialog: both captions; which one the panel keeps; the other a text component or deleted. */
+  captionAsk(A, B) {
+    const at = FIG.capText(A), bt = FIG.capText(B), name = x => '“' + snippet(x.label || 'Image panel', 40) + '”', why = FIG.keeps(B), body = h('div.fgc');
+    const st = at ? { keep: 'a', other: 'text' } : { one: 'move' };
+    const opt = (on, pick, label, text) => h('button.fgc-opt' + (on ? '.on' : ''), { type: 'button', role: 'radio', 'aria-checked': String(on), on: { click: () => { pick(); draw(); } } }, h('span.fgc-r'), h('span.fgc-t', h('b', label), text ? h('span', snippet(text, 240)) : null));
+    const draw = () => body.replaceChildren(
+      h('p.fgc-lead', name(B) + ' has no image left, but it has a caption for the whole panel. ' + (at ? 'The panel keeps one of the two captions:' : 'This panel has none yet:')),
+      at ? h('div.fgc-opts', { role: 'radiogroup', 'aria-label': 'The caption the panel keeps' }, opt(st.keep === 'a', () => { st.keep = 'a'; }, 'This panel’s caption', at), opt(st.keep === 'b', () => { st.keep = 'b'; }, 'The caption from ' + name(B), bt))
+        : h('div.fgc-one', snippet(bt, 300)),
+      h('div.fgc-q', at ? 'The other caption…' : 'This caption…'),
+      h('div.fgc-opts.fgc-row', { role: 'radiogroup', 'aria-label': at ? 'The other caption' : 'This caption' }, at
+        ? [opt(st.other === 'text', () => { st.other = 'text'; }, 'Becomes a text component', 'Under the panel, with its terms and structures'), opt(st.other === 'drop', () => { st.other = 'drop'; }, 'Is deleted', null)]
+        : [opt(st.one === 'move', () => { st.one = 'move'; }, 'Becomes this panel’s caption', null), opt(st.one === 'text', () => { st.one = 'text'; }, 'Becomes a text component', 'Under the panel'), opt(st.one === 'drop', () => { st.one = 'drop'; }, 'Is deleted', null)]),
+      h('p.tiny.muted.fgc-note', (why ? name(B) + ' stays, empty: ' + why + '.' : name(B) + ' is empty and goes.') + ' Ctrl+Z undoes this choice, and again the move.'));
+    draw(); let done = false;
+    modal({ title: at ? 'Two captions for one panel' : 'The caption of the panel it came from', body,
+      actions: [{ label: 'Leave them as they are' }, { label: 'Done', pri: true, run: () => { done = true; FIG.settle(A, B, at ? { keep: st.keep, other: st.other } : st.one === 'move' ? { keep: 'b' } : { keep: 'a', other: st.one }); } }],
+      onClose: () => { if (!done) toast(name(B) + ' stays as it was, with its caption', 3200); } });
+  },
+  /** ch: { keep: 'a' | 'b' (whose caption the panel ends with), other: 'text' | 'drop' (the caption not kept) }, or null (B had none). */
+  settle(A, B, ch) {
+    A = M.block(A.id); B = M.block(B.id); if (!A || !B) return;
+    const nameB = '“' + snippet(B.label || 'Image panel', 30) + '”', say = []; let made = null;
+    FIG.oneStep('panel-caption', () => {
+      if (ch) {
+        const other = ch.keep === 'b' ? A : B;
+        if (FIG.capText(other)) { if (ch.other === 'text') { made = FIG.toText(other, A); say.push('the other caption is a text component under it'); } else if (ch.other === 'drop') { FIG.dropText(other); say.push('the other caption is deleted'); } }
+        if (ch.keep === 'b') { FIG.moveText(B, A); say.unshift('the panel has the caption from ' + nameB); }
+      }
+      const why = FIG.keeps(M.block(B.id));
+      if (!why && !FIG.hasImage(M.block(B.id))) { FIG.relink(M.block(B.id), M.block(A.id)); EDIT.purge(EDIT.footprint([B.id])); say.push(nameB + ', empty, is gone'); }
+      else if (why) say.push(nameB + ' stays, empty: ' + why);
+    });
+    IX.rebuild(); changed();
+    if (made) { const pane = App.panes().find(p => p.docId === made.docId && p.paper); if (pane && pane.reveal) setTimeout(() => pane.reveal(made.id), 150); }
+    if (say.length) toast(say.join('; ').replace(/^./, s => s.toUpperCase()) + ' · Ctrl+Z undoes it', 5200);
+  },
+  /** A panel's caption (text, terms, links, structures) into another component; its structures now come from there. */
+  moveText(src, dst) {
+    const s = M.block(src.id), t = M.block(dst.id), d = M.doc(t.docId), body = JSON.parse(JSON.stringify(s.body || { text: '', marks: [] }));
+    (body.marks || []).forEach(m => { if (m.type !== 'struct') return; const it = M.item(m.ref); if (it && it.originBlockId === s.id) { Object.assign(it, { originBlockId: t.id, originDocId: t.docId, projectId: d ? d.projectId : it.projectId, modified: isoLocal(new Date()) }); DB.put('items', it); } });
+    t.body = body; s.body = { text: '', marks: [] };
+    [t, s].forEach(x => { if (x.kind === 'figure') FIG.save(x); else { x.modified = isoLocal(new Date()); DB.put('blocks', x); } });
+  },
+  /** A panel's caption as a new text component under the panel `near`. */
+  toText(src, near) {
+    const el = $(`.box[data-id="${near.id}"]`), hgt = el ? el.offsetHeight : 320;
+    const c = M.addBlock(near.docId, null, { kind: 'component', x: near.x || 0, y: Math.round(((near.y || 0) + hgt + 28) / 14) * 14, w: Math.min(near.w || 560, 480), label: src.id === near.id ? 'Caption' : 'Caption · ' + (src.label || 'Image panel') });
+    FIG.moveText(src, c); return M.block(c.id);
+  },
+  /** A panel's caption deleted, with the structures marked in it (as deleting text does when its component goes). */
+  dropText(b) {
+    const cur = M.block(b.id), refs = new Set(((cur.body || {}).marks || []).filter(m => m.type === 'struct').map(m => m.ref));
+    const items = DB.where('items', it => refs.has(it.id) && it.originBlockId === cur.id), itemIds = new Set(items.map(it => it.id));
+    cur.body = { text: '', marks: [] }; FIG.save(cur);
+    if (items.length) EDIT.purge({ set: new Set(), items, itemIds, wires: [], refs: DB.where('blocks', x => x.kind === 'ref' && itemIds.has(x.refItemId)), lineage: [] });
+  },
+  /** Before an emptied panel goes: its connections to the whole panel go to the panel its image went to (none twice, none to itself). */
+  relink(B, A) {
+    DB.where('wires', w => w.from === B.id || w.to === B.id).forEach(w => {
+      const x = Object.assign({}, w); if (x.from === B.id) x.from = A.id; if (x.to === B.id) x.to = A.id;
+      const twin = DB.where('wires', y => y.id !== w.id && y.from === x.from && y.to === x.to && y.rel === x.rel && (y.fromCell || '') === (x.fromCell || '') && (y.toCell || '') === (x.toCell || '')).length;
+      if ((x.from === x.to && (x.fromCell || '') === (x.toCell || '')) || twin) DB.del('wires', w.id); else DB.put('wires', x); });
+  },
+  /** Settings → Features → Figures & decks: when an image leaves its panel empty — the dialog, or what happens without it. */
+  pvCaptions() {
+    const ask = FEAT.tune('figures', 'captions') !== 'text', cell = (t, img) => h('span.pv-fgc-cell' + (img ? '.img' : ''), t);
+    if (ask) return h('div.pv-fgc', h('div.pv-fgc-dlg', h('b', 'Two captions for one panel'),
+      h('div.pv-fgc-o.on', h('i'), h('span', h('b', 'This panel’s caption'), ' Traction maps of the 8 kPa gels.')), h('div.pv-fgc-o', h('i'), h('span', h('b', 'The caption from “Clip 2”'), ' Forces fall at the edge.')),
+      h('div.pv-fgc-q', 'The other caption…'), h('div.pv-fgc-row', h('span.on', 'Becomes a text component'), h('span', 'Is deleted'))),
+      h('div.fpv-cap', 'Drag an image onto another panel: it comes with its caption. When the panel it leaves is empty, you choose which caption for the whole panel stays, and what happens to the other.'));
+    return h('div.pv-fgc', h('div.pv-fgc-res', h('div.pv-fgc-panel', h('div.pv-fgc-cells', cell('A', true), cell('B', true)), h('div.pv-fgc-cap', 'Traction maps of the 8 kPa gels.')),
+      h('div.pv-fgc-txt', h('b', 'Caption · Clip 2'), h('span', 'Forces fall at the edge.'))),
+      h('div.fpv-cap', 'Without asking: this panel keeps its caption (or takes the other’s when it has none), and the other becomes a text component under it.'));
+  },
+  /** V4.167 — Settings → Features → Figures & decks: the letters' colour, on a light image (a plot) and a dark one (cells). */
+  pvLetters() {
+    const k = FIG.lk(), svg = inner => '<svg viewBox="0 0 150 100" width="100%" height="100%" preserveAspectRatio="none">' + inner + '</svg>';
+    const plot = svg('<rect width="150" height="100" fill="#fff"/><path d="M24 12 V86 H142" fill="none" stroke="#333" stroke-width="1.5"/><rect x="40" y="58" width="20" height="28" fill="#c0392b"/><rect x="74" y="40" width="20" height="46" fill="#c0392b"/><rect x="108" y="22" width="20" height="64" fill="#c0392b"/>');
+    const dots = svg('<rect width="150" height="100" fill="#0b0b10"/>' + Array.from({ length: 26 }, (_, i) => '<circle cx="' + ((i + 1) * 0.7548777 % 1 * 150).toFixed(1) + '" cy="' + ((i + 1) * 0.5698403 % 1 * 100).toFixed(1) + '" r="' + (2 + i % 4) + '" fill="#5dff8a" opacity="' + (0.35 + (i % 5) / 8).toFixed(2) + '"/>').join(''));
+    const cell = (inner, L) => { const c = h('span.pv-fgl-c'); c.innerHTML = inner; c.append(h('span.fg-letter' + k, L)); return c; };
+    return h('div.pv-fgl', h('div.pv-fgl-row', cell(plot, 'A'), cell(dots, 'B')),
+      h('div.fpv-cap', k ? 'Black letters, with a thin white edge: they stand out on light images, such as plots and figures snipped from a page.' : 'White letters, with a thin dark edge: they stand out on dark images, such as micrographs.'));
+  },
+});

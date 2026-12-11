@@ -64,6 +64,29 @@ body.f-off-challenges .box .bh .cg-cite{display:none} body.f-off-challenges .box
 .isl-file{font:600 10px/1.3 var(--f-d)} .isl-file span{display:block;font-weight:400;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .isl-new{flex:none;border:1px dashed var(--rule-2);background:transparent;border-radius:6px;color:var(--it,#0e7490);font:600 15px/1 var(--f-d);padding:6px;cursor:pointer} .isl-new:hover{background:var(--surface-2)}
 .box.folded.has-slides{padding-left:0;min-height:0} .box.folded > .iter-slides{display:none}
+/* V4.157 · 13zzq what is wired to a version says which (→ v1, the one on screen filled); greyed, its wire dotted, while another version is up */
+.iter-to{flex:none;display:inline-flex;align-items:center;gap:1px;height:16px;margin:0 3px;padding:0 2px 0 5px;border:1px solid color-mix(in srgb,var(--it,#0e7490) 60%,transparent);border-radius:9px;font:600 10px/14px var(--f-m);letter-spacing:.03em;color:var(--ink-2);text-transform:none}
+.box:not(.slim) > .bh > span.iter-to{flex:none;overflow:visible}   /* which version it talks about never shrinks: the stamp and the title give way first (as specific as 20-canvas's shared rule, after it) */
+.iter-to .it-ar{font-weight:500;color:var(--ink-3);margin-right:2px}
+.iter-to .it-v{border:0;background:transparent;color:inherit;font:inherit;height:12px;line-height:12px;padding:0 4px;border-radius:7px;cursor:pointer}
+.iter-to .it-v:hover{background:color-mix(in srgb,var(--it,#0e7490) 20%,transparent)} .iter-to .it-v.up,.iter-to .it-v.up:hover{background:var(--it,#0e7490);color:#fff}
+.box.iter-off{opacity:.45;filter:grayscale(1);transition:opacity .15s,filter .15s} .box.iter-off:focus-within,.box.iter-off.sel{opacity:1;filter:none}
+svg.wires path.w.iter-off,svg.wires path.w.und.iter-off{stroke-dasharray:2 5;opacity:.38;filter:grayscale(1)} svg.wires .wend.iter-off{opacity:.38} .wl.iter-off{opacity:.5;filter:grayscale(1)}
+body.f-off-iterlinks .iter-to{display:none} body.f-off-iterlinks .box.iter-off{opacity:1;filter:none}
+.pv-itl{display:grid;gap:0;max-width:440px}
+.pv-itl-card{display:flex;background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--k-hypothesis,#9c36b5);border-radius:7px;overflow:hidden;box-shadow:var(--shadow)}
+.pv-itl-sl{display:flex;flex-direction:column;gap:4px;width:92px;flex:none;padding:5px;border-right:1px solid var(--rule);background:color-mix(in srgb,var(--ink) 3%,var(--surface))}
+.pv-itl-s{display:flex;flex-direction:column;gap:1px;text-align:left;border:1px solid var(--rule-2);background:var(--surface);border-radius:5px;padding:3px 5px;cursor:pointer;color:var(--ink-2);font:9px/1.25 var(--f-b)}
+.pv-itl-s b{font:600 9px var(--f-m);color:#0e7490;letter-spacing:.06em;text-transform:uppercase} .pv-itl-s span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pv-itl-s.on{border-color:#0e7490;box-shadow:0 0 0 2px color-mix(in srgb,#0e7490 28%,transparent);color:var(--ink)}
+.pv-itl-main{flex:1;min-width:0} .pv-itl-v{border-radius:9px;padding:0 6px;background:#0e7490;color:#fff;font:600 9px/14px var(--f-m);letter-spacing:.04em;text-transform:none}
+.pv-itl-w{height:30px;margin:0 8px} .pv-itl-w svg{width:100%;height:100%;display:block;overflow:visible}
+.pv-itl-row{display:grid;grid-template-columns:1fr 1fr;gap:14px} .pv-itl-row .pvb-tx{font-size:12px}
+.pv-itl-off{opacity:.45;filter:grayscale(1)}
+/* V4.159 · Writing in components: which Enter makes a new component (preview) */
+.pv-enter{display:grid;gap:6px;justify-items:start} .pv-enter .pvb{width:100%}
+.pv-enter-k{display:inline-block;border:1px solid var(--rule-2);border-bottom-width:2px;border-radius:5px;padding:0 6px;font:600 10.5px/17px var(--f-m);color:var(--ink);background:var(--surface-2)} .pv-enter-k.nb{margin-left:14px} .pv-enter-k.nb::before{content:'↓ ';color:var(--ink-3)}
+.pv-enter-new .pvb-tx{color:var(--ink-3);font-style:italic} .pv-itl + .fpv-cap,.pv-itl .fpv-cap{margin-top:8px}
 /* V3.975 · 15d the portfolio: structure dots, the sort button */
 .pfdots{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
 .pfdot{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--c);color:#fff;font:700 10.5px/1 var(--f-m);cursor:default;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 25%,transparent);transition:transform .12s}
@@ -547,6 +570,7 @@ body.quiet .pv-edge > span{animation:none}
 .pv-pf{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:12.5px} .pv-pf .pfdots{margin:0}
 .pv-hd{display:flex;align-items:center;gap:10px;font-size:12px;background:var(--paper);border-bottom:1px solid var(--rule);padding:6px 2px} .pv-hd .sp{flex:1}
 .pv-sync{width:9px;height:9px;border-radius:50%;background:var(--ok,#22693D)}
+.pv-sd-r{margin:0 0 6px} .pv-sd{position:relative} .pv-sd .syncdot{pointer-events:none} .pv-sd-t{font-size:11px;color:var(--ink-3);padding:2px 2px 0}   /* V4.117: the Sync dot preview, one row per tone */
 @media (max-width:1100px){ .st-split{grid-template-columns:minmax(0,1fr)} .st-pv{display:none}
   .fp-cols{grid-template-columns:minmax(0,1fr)} .fp-side{position:static;order:-1} .fp-pv .fpv{max-width:520px} }
 @media (max-width:760px){ .fp-head{grid-template-columns:auto minmax(0,1fr)} .fp-sw,.fp-head .ft-lock{grid-column:1/-1;justify-self:start} .fp-nav{display:none} .fd-play span{width:50px;height:50px;font-size:18px} }
@@ -577,7 +601,7 @@ body.f-off-equations .ctools > button[title^="New equation"]{display:none}
 body.f-off-calc .ctools > button[title^="Open a calculator"]{display:none}
 body.f-off-board .fg-wb,body.f-off-board .sf-wb{display:none}
 body.f-off-pfdots .pfdots{display:none}
-body.f-off-syncdot .syncdot:not([data-tone="red"]){display:none}
+body.f-off-syncdot :is(#hd,.pv-sd) .syncdot:not([data-tone="red"]):not([data-tone="orange"]):not([data-tone="conf"]){display:none} body.f-off-syncdot .syncbar{display:none}
 
 /* V3.996 — the previews of where pasted things land, gravity, a region pushing another aside, and Flag for synthesis (20a-features.js) */
 .pv-land{position:relative;height:118px;border:1px dashed var(--rule-2);border-radius:8px}
@@ -613,3 +637,11 @@ body.f-off-syncdot .syncdot:not([data-tone="red"]){display:none}
 .pv-xs-n .run-chip{margin-left:6px}
 /* V4.110: the hint by the caret while super- or subscripts stay on (13u) */
 .wscript{position:fixed;z-index:9000;pointer-events:none;padding:1px 7px;border:1px solid color-mix(in srgb,var(--teal) 55%,var(--rule-2));border-radius:999px;background:var(--surface);color:var(--ink-2);font:10.5px/16px var(--f-m);box-shadow:var(--shadow);white-space:nowrap}
+/* V4.113: the notebook on this device (13zob) — the card in Settings → Devices and its preview */
+.off-card{border:1px solid var(--rule-2);border-radius:10px;padding:10px 12px;margin:0 0 12px;background:var(--surface)} .off-card .h{display:block;margin-bottom:2px}
+.off-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:8px 0 2px;font-size:12.5px} .off-dl dt{color:var(--ink-3)} .off-dl dd{margin:0;color:var(--ink-2)} .off-dl dd.ok{color:var(--ink)}
+.off-m{display:inline-block;width:1em;text-align:center;font-weight:600;color:var(--ink-4)} .off-dl dd.ok .off-m{color:var(--teal)}
+.off-how{margin-top:10px;font-size:12.5px} .off-how .ins-steps{margin:4px 0 0}
+.pv-off{display:grid;gap:5px;border:1px solid var(--rule-2);border-radius:9px;padding:10px 12px;background:var(--surface);font-size:12px} .pv-off b{font-size:12.5px}
+.pv-off-r{display:flex;gap:10px} .pv-off-r .k{flex:0 0 120px;color:var(--ink-3)} .pv-off-r .v{color:var(--ink-2)} .pv-off-r i{font-style:normal;font-weight:600;color:var(--ink-4)} .pv-off-r.ok i{color:var(--teal)}
+.pv-off-b{justify-self:start;margin-top:4px;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:11.5px}
