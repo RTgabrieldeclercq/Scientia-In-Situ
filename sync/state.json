@@ -1,10 +1,10 @@
 {
  "lab": {
-  "commit": "a44c637a7b72a053e269e509ca0094ed8c9ccedc",
-  "subject": "V4.167: Scientia — an image panel's letters (A, B, C…) white or black, as Settings → Figures & decks says",
+  "commit": "961df7954a09b3132ae87b91a138c77da2a57481",
+  "subject": "V4.168: Scientia — every image panel shows its letters (snips, clips, photos, one pasted picture too), unless its own menu hid them",
   "date": "2026-12-10"
  },
- "cut": "d3b2a1adb9ded1e2d63df68a27807f556ad4d1be",
+ "cut": "913ae592c246b54c69a4d191c0e90b180b0aa58f",
  "names": [
   "DESKLAB",
   "LABSYNC",
